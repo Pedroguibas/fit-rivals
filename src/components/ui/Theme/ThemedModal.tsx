@@ -41,6 +41,7 @@ const styles = StyleSheet.create({
     gap: 8,
     width: "100%",
     alignItems: "center",
+    borderRadius: 8,
   },
 });
 

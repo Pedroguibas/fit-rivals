@@ -47,7 +47,7 @@ const Groups = () => {
       callToast({
         variant: "danger",
         title: "Algo deu errado",
-        message: "Erro ao deletar grupo. Tente novamente mais tarde",
+        message: "Erro ao deletar grupo. Tente novamente mais tarde.",
       });
     } finally {
       setLoading(false);
@@ -66,7 +66,7 @@ const Groups = () => {
       callToast({
         variant: "danger",
         title: "Algo deu errado",
-        message: "Erro ao sair do grupo. Tente novamente mais tarde",
+        message: "Erro ao sair do grupo. Tente novamente mais tarde.",
       });
     } finally {
       setLoading(false);

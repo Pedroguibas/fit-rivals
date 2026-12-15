@@ -1,4 +1,6 @@
 import Colors from "@/constants/Colors";
+import { toImageUrl } from "@/helpers/toImageUrl";
+import { Image } from "expo-image";
 import {
   ExternalPathString,
   Href,
@@ -8,7 +10,7 @@ import {
 } from "expo-router";
 import { LucideIcon, Plus } from "lucide-react-native";
 import { useEffect, useState } from "react";
-import { Image, Pressable, StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -104,6 +106,11 @@ const NavButton = ({
     transform: [{ scale: scale.value }],
   }));
 
+  const source =
+    typeof page.icon == "string"
+      ? toImageUrl(page.icon)
+      : require("@/assets/images/user_pic.png");
+
   return (
     <Pressable
       disabled={active}
@@ -124,10 +131,9 @@ const NavButton = ({
     >
       {typeof page.icon == "string" ? (
         <Image
-          src={page.icon}
-          height={12}
-          width={12}
+          source={source}
           style={{
+            width: 14,
             aspectRatio: 1,
             objectFit: "cover",
             height: "100%",

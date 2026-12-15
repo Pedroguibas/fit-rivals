@@ -13,6 +13,7 @@ import {
 
 export type AuthContextType = {
   user: Self | null;
+  refetchSelf: () => Promise<void>;
   refresh: () => Promise<void>;
   login: (user: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
@@ -27,6 +28,16 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
   const [loading, setLoading] = useState(false);
   const [initRefreshing, setInitRefreshing] = useState(true);
   const queryClient = useQueryClient();
+
+  const refetchSelf = async () => {
+    try {
+      const u = await getSelf();
+
+      setUser(u);
+    } catch {
+      logout();
+    }
+  };
 
   useEffect(() => {
     const firstRefresh = async () => {
@@ -111,7 +122,15 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
 
   return (
     <AuthContext.Provider
-      value={{ user, loading, login, logout, refresh, initRefreshing }}
+      value={{
+        user,
+        loading,
+        login,
+        logout,
+        refresh,
+        initRefreshing,
+        refetchSelf,
+      }}
       children={children}
     />
   );
