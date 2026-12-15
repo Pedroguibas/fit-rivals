@@ -7,6 +7,7 @@ import ThemedText from "@/components/ui/Theme/ThemedText";
 import useFriendRequests from "@/hooks/useFriendRequests";
 import useFriends from "@/hooks/useFriends";
 import useGroupInvites from "@/hooks/useGroupInvites";
+import { router } from "expo-router";
 import { useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 
@@ -51,7 +52,16 @@ const FriendTab = () => {
   return (
     <ScrollView>
       {data.map((d) => (
-        <FriendListItem friend={d} key={d.id} />
+        <FriendListItem
+          onPress={() =>
+            router.push({
+              pathname: "/app/user_profile",
+              params: { user: JSON.stringify(d.friend), dismissTo: "social" },
+            })
+          }
+          friend={d}
+          key={d.id}
+        />
       ))}
     </ScrollView>
   );

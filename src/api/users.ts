@@ -1,4 +1,5 @@
 import { CreateUserRequest } from "@/types/requests/CreateUserRequest";
+import { UpdateUserRequest } from "@/types/requests/UpdateUserRequest";
 import { Self } from "@/types/Self";
 import { privateApi, publicApi } from "@/utils/api";
 
@@ -30,4 +31,8 @@ export const usernameExists = async (username: string): Promise<boolean> => {
   );
 
   return data;
+};
+
+export const updateUser = async (body: UpdateUserRequest) => {
+  await privateApi.patch("users", body);
 };

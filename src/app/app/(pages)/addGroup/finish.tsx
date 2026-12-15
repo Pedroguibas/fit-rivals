@@ -38,7 +38,6 @@ const Finish = () => {
     if (result.canceled) return;
 
     setPic(result.assets[0]);
-    console.log(result.assets[0]);
   };
 
   const handleSubmit = async () => {

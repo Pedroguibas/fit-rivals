@@ -4,9 +4,16 @@ import timeAgo from "@/helpers/timeAgo";
 import { toImageUrl } from "@/helpers/toImageUrl";
 import { Activity } from "@/types/Activity";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { router } from "expo-router";
 import { Check, EllipsisVertical, Minus, X } from "lucide-react-native";
 import { useState } from "react";
-import { Image, Pressable, StyleSheet, View } from "react-native";
+import {
+  Image,
+  Pressable,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import ThemedText from "./ui/Theme/ThemedText";
 
 type ActivityPostProps = {
@@ -85,7 +92,15 @@ const ActivityPostActions = ({
 const ActivityPost = ({ activity }: ActivityPostProps) => {
   return (
     <View style={styles.container}>
-      <View style={styles.header}>
+      <TouchableOpacity
+        style={styles.header}
+        onPress={() =>
+          router.push({
+            pathname: "/app/user_profile",
+            params: { user: JSON.stringify(activity.author) },
+          })
+        }
+      >
         <View style={styles.userHeader}>
           <View style={styles.userPictureContainer}>
             <Image
@@ -109,7 +124,7 @@ const ActivityPost = ({ activity }: ActivityPostProps) => {
         <Pressable>
           <EllipsisVertical size={20} color={Colors.foreground} />
         </Pressable>
-      </View>
+      </TouchableOpacity>
       <View style={styles.postPictureContainer}>
         <Image
           source={{
